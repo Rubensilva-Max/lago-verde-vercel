@@ -1,19 +1,98 @@
 
+const WHATSAPP_NUMBER = "5585982218119";
+
 // ==========================================
-// LAGO VERDE — FUNCIONALIDADES DO SITE
+// CARDÁPIO ORIGINAL — LAGO VERDE
 // ==========================================
 
-// Produtos reais serão adicionados aqui.
-// Cada produto deverá ter:
-// name, category, description, price e image.
+const products = [
+  // PRATOS — 7
+  { name: "Peixada de tilápia", category: "Pratos", description: "Tilápia fresca do lago cozida com legumes, acompanhada de arroz e pirão." },
+  { name: "Tilápia frita", category: "Pratos", description: "Filés de tilápia empanados e bem crocantes, acompanhados de baião, salada e farofa." },
+  { name: "Filé de tilápia", category: "Pratos", description: "Filé de tilápia grelhado, acompanhado de arroz e purê de batata." },
+  { name: "Galinha caipira", category: "Pratos", description: "Galinha caipira cozida lentamente no tempero da casa, acompanhada de arroz e pirão." },
+  { name: "Bife acebolado", category: "Pratos", description: "Bife acebolado, acompanhado de batata frita e arroz." },
+  { name: "Filé de peito de frango", category: "Pratos", description: "Filé de peito de frango grelhado, acompanhado de arroz e batata frita." },
+  { name: "Panelada", category: "Pratos", description: "Panelada bem temperada, acompanhada de arroz e farofa de cuscuz." },
 
-const products = [];
+  // PETISCOS — 8
+  { name: "Camarão no alho e óleo", category: "Petiscos", description: "Camarões salteados no alho e azeite, servidos com farofa.", detail: "Porção de 300 g" },
+  { name: "Batata frita", category: "Petiscos", description: "Batata frita crocante, na medida certa para dividir.", detail: "Porção de 300 g" },
+  { name: "Bolinha de peixe", category: "Petiscos", description: "Bolinhas de peixe fritas na hora.", detail: "12 unidades" },
+  { name: "Bolinha de queijo", category: "Petiscos", description: "Bolinhas de queijo, crocantes por fora e cremosas por dentro.", detail: "12 unidades" },
+  { name: "Bolinha de carne do sol", category: "Petiscos", description: "Bolinhas de carne do sol desfiada e bem temperada.", detail: "12 unidades" },
+  { name: "Caldo de carne ou peixe", category: "Petiscos", description: "Caldo quentinho servido na tigela, com cheiro verde." },
+  { name: "Pastelzinho", category: "Petiscos", description: "Pastelzinhos fritos na hora. Escolha o sabor da porção.", detail: "12 unidades" },
+  { name: "Caranguejo", category: "Petiscos", description: "Caranguejo fresco, servido com limão e molho da casa.", detail: "Unidade" },
+
+  // PRATOS EXECUTIVOS — 5
+  { name: "Peixe", category: "Pratos Executivos", description: "Prato executivo com peixe do lago, arroz, feijão, farofa e salada." },
+  { name: "Frango ao molho", category: "Pratos Executivos", description: "Frango ao molho da casa, com arroz, feijão, farofa e salada." },
+  { name: "Bife", category: "Pratos Executivos", description: "Bife grelhado, com arroz, feijão, farofa e salada." },
+  { name: "Assado de panela", category: "Pratos Executivos", description: "Carne assada na panela com batata e cenoura, arroz, feijão e salada." },
+  { name: "Peito de frango", category: "Pratos Executivos", description: "Peito de frango grelhado, com arroz, feijão, farofa e salada." },
+
+  // BEBIDAS — 5
+  { name: "Água", category: "Bebidas", description: "Água mineral sem gás." },
+  { name: "Água com gás", category: "Bebidas", description: "Água mineral com gás." },
+  { name: "Refrigerante em lata", category: "Bebidas", description: "Lata gelada. Escolha o sabor." },
+  { name: "Refrigerante 1 litro", category: "Bebidas", description: "Garrafa de 1 litro bem gelada. Escolha o sabor." },
+  { name: "Refrigerante 2 litros", category: "Bebidas", description: "Garrafa de 2 litros para a mesa toda. Escolha o sabor." },
+
+  // SUCOS NATURAIS — 5
+  { name: "Suco de maracujá", category: "Sucos Naturais", description: "Feito na hora com fruta fresca.", detail: "Copo ou jarra" },
+  { name: "Suco de abacaxi", category: "Sucos Naturais", description: "Feito na hora com fruta fresca.", detail: "Copo ou jarra" },
+  { name: "Suco de acerola", category: "Sucos Naturais", description: "Feito na hora com fruta fresca.", detail: "Copo ou jarra" },
+  { name: "Suco de laranja", category: "Sucos Naturais", description: "Feito na hora com fruta fresca.", detail: "Copo ou jarra" },
+  { name: "Suco de laranja com limão", category: "Sucos Naturais", description: "Feito na hora com fruta fresca.", detail: "Copo ou jarra" },
+
+  // CERVEJAS — 3
+  { name: "Cerveja Long Neck", category: "Cervejas", description: "Garrafa long neck bem gelada. Escolha a marca." },
+  { name: "Cerveja em lata", category: "Cervejas", description: "Lata bem gelada. Escolha a marca." },
+  { name: "Skol Buchudinha", category: "Cervejas", description: "Garrafa buchudinha gelada." },
+
+  // DRINKS — 10
+  { name: "Drink de morango", category: "Drinks", description: "Morango batido com gelo. Escolha com ou sem álcool." },
+  { name: "Drink de maracujá", category: "Drinks", description: "Maracujá fresco com gelo. Escolha com ou sem álcool." },
+  { name: "Drink de limão", category: "Drinks", description: "Limão gelado e refrescante. Escolha com ou sem álcool." },
+  { name: "Drink de tangerina", category: "Drinks", description: "Tangerina fresca com gelo. Escolha com ou sem álcool." },
+  { name: "Drink de laranja", category: "Drinks", description: "Laranja fresca com gelo. Escolha com ou sem álcool." },
+  { name: "Drink de kiwi", category: "Drinks", description: "Kiwi batido com gelo. Escolha com ou sem álcool." },
+  { name: "Drink de abacaxi", category: "Drinks", description: "Abacaxi fresco com gelo. Escolha com ou sem álcool." },
+  { name: "Drink de uva", category: "Drinks", description: "Uva gelada e refrescante. Escolha com ou sem álcool." },
+  { name: "Caipirinha", category: "Drinks", description: "Limão, açúcar e gelo no copo tradicional." },
+  { name: "Caipirosca", category: "Drinks", description: "Limão, açúcar e gelo no copo tradicional." },
+
+  // SOBREMESAS — 5
+  { name: "Doce da rainha", category: "Sobremesas", description: "Doce cremoso de coco com calda e ameixa." },
+  { name: "Mousse de limão", category: "Sobremesas", description: "Mousse leve de limão, servida gelada." },
+  { name: "Mousse de maracujá", category: "Sobremesas", description: "Mousse cremosa de maracujá com calda da fruta." },
+  { name: "Pudim", category: "Sobremesas", description: "Pudim de leite condensado com calda de caramelo." },
+  { name: "Gelado de abacaxi", category: "Sobremesas", description: "Sobremesa gelada de abacaxi, leve e refrescante." }
+];
+
+// ==========================================
+// ESTADO
+// ==========================================
 
 let selectedCategory = "Todos";
+let searchTerm = "";
 let cart = [];
 
-// WHATSAPP
-const WHATSAPP_NUMBER = "5585982218119";
+const categories = [
+  "Todos",
+  "Pratos",
+  "Petiscos",
+  "Pratos Executivos",
+  "Bebidas",
+  "Sucos Naturais",
+  "Cervejas",
+  "Drinks",
+  "Sobremesas"
+];
+
+const categoriesContainer = document.getElementById("menuCategories");
+const productsContainer = document.getElementById("menuProducts");
 
 // ==========================================
 // MENU MOBILE
@@ -25,9 +104,10 @@ const navigation = document.getElementById("navigation");
 if (menuToggle && navigation) {
   menuToggle.addEventListener("click", () => {
     navigation.classList.toggle("active");
-
-    const isOpen = navigation.classList.contains("active");
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-expanded",
+      navigation.classList.contains("active")
+    );
   });
 
   navigation.querySelectorAll("a").forEach(link => {
@@ -39,27 +119,37 @@ if (menuToggle && navigation) {
 }
 
 // ==========================================
-// CATEGORIAS
+// BUSCA
 // ==========================================
 
-const categoriesContainer = document.getElementById("menuCategories");
-const productsContainer = document.getElementById("menuProducts");
+function createSearch() {
+  if (!productsContainer || document.getElementById("menuSearch")) return;
 
-function getCategories() {
-  const categories = [
-    "Todos",
-    ...new Set(products.map(product => product.category))
-  ];
+  const search = document.createElement("input");
+  search.id = "menuSearch";
+  search.className = "menu-search";
+  search.type = "search";
+  search.placeholder = "Buscar prato, bebida ou sobremesa...";
+  search.setAttribute("aria-label", "Buscar no cardápio");
 
-  return categories;
+  search.addEventListener("input", event => {
+    searchTerm = event.target.value.toLocaleLowerCase("pt-BR");
+    renderProducts();
+  });
+
+  categoriesContainer.before(search);
 }
+
+// ==========================================
+// CATEGORIAS
+// ==========================================
 
 function renderCategories() {
   if (!categoriesContainer) return;
 
   categoriesContainer.innerHTML = "";
 
-  getCategories().forEach(category => {
+  categories.forEach(category => {
     const button = document.createElement("button");
 
     button.className =
@@ -82,45 +172,43 @@ function renderCategories() {
 // PRODUTOS
 // ==========================================
 
-function formatPrice(value) {
-  return Number(value).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
-}
-
 function renderProducts() {
   if (!productsContainer) return;
 
   productsContainer.innerHTML = "";
 
-  const filteredProducts =
-    selectedCategory === "Todos"
-      ? products
-      : products.filter(
-          product => product.category === selectedCategory
-        );
+  const filteredProducts = products.filter(product => {
+    const matchesCategory =
+      selectedCategory === "Todos" ||
+      product.category === selectedCategory;
+
+    const text = (
+      product.name + " " +
+      product.description + " " +
+      product.category
+    ).toLocaleLowerCase("pt-BR");
+
+    return matchesCategory && text.includes(searchTerm);
+  });
 
   if (filteredProducts.length === 0) {
     productsContainer.innerHTML = `
       <div class="menu-empty">
         <span class="empty-icon">✦</span>
-        <h3>Nosso cardápio está sendo preparado</h3>
-        <p>Em breve você poderá conhecer nossos pratos e fazer seu pedido por aqui.</p>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Tente buscar por outro nome ou categoria.</p>
       </div>
     `;
     return;
   }
 
-  filteredProducts.forEach((product, index) => {
+  filteredProducts.forEach(product => {
     const card = document.createElement("article");
     card.className = "product-card";
 
-    const image = document.createElement("img");
-    image.className = "product-image";
-    image.src = product.image || "";
-    image.alt = product.name;
-    image.loading = "lazy";
+    const placeholder = document.createElement("div");
+    placeholder.className = "product-image product-placeholder";
+    placeholder.textContent = product.category;
 
     const content = document.createElement("div");
     content.className = "product-content";
@@ -129,24 +217,33 @@ function renderProducts() {
     title.textContent = product.name;
 
     const description = document.createElement("p");
-    description.textContent = product.description || "";
+    description.textContent = product.description;
+
+    content.append(title);
+
+    if (product.detail) {
+      const detail = document.createElement("small");
+      detail.className = "product-detail";
+      detail.textContent = product.detail;
+      content.append(detail);
+    }
+
+    content.append(description);
 
     const footer = document.createElement("div");
     footer.className = "product-footer";
 
     const price = document.createElement("strong");
-    price.textContent = formatPrice(product.price);
+    price.textContent = "A definir";
 
     const addButton = document.createElement("button");
     addButton.className = "add-product";
     addButton.textContent = "Adicionar";
-    addButton.addEventListener("click", () => {
-      addToCart(index);
-    });
+    addButton.addEventListener("click", () => addToCart(product));
 
     footer.append(price, addButton);
-    content.append(title, description, footer);
-    card.append(image, content);
+    content.append(footer);
+    card.append(placeholder, content);
 
     productsContainer.appendChild(card);
   });
@@ -156,22 +253,13 @@ function renderProducts() {
 // CARRINHO
 // ==========================================
 
-function addToCart(productIndex) {
-  const product = products[productIndex];
+function addToCart(product) {
+  const existing = cart.find(item => item.name === product.name);
 
-  if (!product) return;
-
-  const existingItem = cart.find(
-    item => item.name === product.name
-  );
-
-  if (existingItem) {
-    existingItem.quantity += 1;
+  if (existing) {
+    existing.quantity++;
   } else {
-    cart.push({
-      ...product,
-      quantity: 1
-    });
+    cart.push({ ...product, quantity: 1 });
   }
 
   updateCart();
@@ -190,17 +278,6 @@ function changeQuantity(index, amount) {
   updateCart();
 }
 
-function getCartTotal() {
-  return cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
-}
-
-// ==========================================
-// PAINEL DO CARRINHO
-// ==========================================
-
 function createCartPanel() {
   if (document.getElementById("cartOverlay")) return;
 
@@ -217,14 +294,13 @@ function createCartPanel() {
         </div>
         <button class="cart-close" id="closeCart" aria-label="Fechar carrinho">×</button>
       </div>
-
       <div class="cart-items" id="cartItems"></div>
-
       <div class="cart-bottom">
         <div class="cart-total">
           <span>Total</span>
-          <strong id="cartTotal">R$ 0,00</strong>
+          <strong id="cartTotal">A confirmar</strong>
         </div>
+        <p class="cart-price-note">Os preços serão confirmados pelo estabelecimento.</p>
         <button class="checkout-button" id="checkoutButton">
           Finalizar pelo WhatsApp
         </button>
@@ -241,10 +317,7 @@ function createCartPanel() {
     if (event.target === overlay) closeCart();
   });
 
-  document.getElementById("checkoutButton").addEventListener(
-    "click",
-    sendOrder
-  );
+  document.getElementById("checkoutButton").addEventListener("click", sendOrder);
 
   document.getElementById("clearCart").addEventListener("click", () => {
     cart = [];
@@ -254,18 +327,14 @@ function createCartPanel() {
 
 function openCart() {
   createCartPanel();
-
-  const overlay = document.getElementById("cartOverlay");
-  overlay.classList.add("visible");
+  document.getElementById("cartOverlay").classList.add("visible");
   document.body.classList.add("cart-open");
 }
 
 function closeCart() {
   const overlay = document.getElementById("cartOverlay");
 
-  if (overlay) {
-    overlay.classList.remove("visible");
-  }
+  if (overlay) overlay.classList.remove("visible");
 
   document.body.classList.remove("cart-open");
 }
@@ -299,7 +368,7 @@ function updateCart() {
     name.textContent = item.name;
 
     const price = document.createElement("span");
-    price.textContent = formatPrice(item.price * item.quantity);
+    price.textContent = "Preço a confirmar";
 
     info.append(name, price);
 
@@ -324,34 +393,16 @@ function updateCart() {
     itemsContainer.appendChild(row);
   });
 
-  totalElement.textContent = formatPrice(getCartTotal());
-}
+  totalElement.textContent = "A confirmar";
 
-// ==========================================
-// ENVIAR PEDIDO PELO WHATSAPP
-// ==========================================
+  const countElement = document.getElementById("cartCount");
 
-function sendOrder() {
-  if (cart.length === 0) {
-    alert("Adicione pelo menos um produto ao seu pedido.");
-    return;
+  if (countElement) {
+    countElement.textContent = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
   }
-
-  let message = "Olá! Gostaria de fazer um pedido no Lago Verde.%0A%0A";
-
-  cart.forEach(item => {
-    message +=
-      `• ${item.quantity}x ${item.name} — ` +
-      `${formatPrice(item.price * item.quantity)}%0A`;
-  });
-
-  message +=
-    `%0A*Total: ${formatPrice(getCartTotal())}*` +
-    "%0A%0AObrigado!";
-
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-
-  window.open(url, "_blank");
 }
 
 // ==========================================
@@ -373,37 +424,44 @@ function createCartButton() {
   `;
 
   button.addEventListener("click", openCart);
-
   document.body.appendChild(button);
 }
 
-function updateCartCount() {
-  const countElement = document.getElementById("cartCount");
+// ==========================================
+// PEDIDO PELO WHATSAPP
+// ==========================================
 
-  if (!countElement) return;
+function sendOrder() {
+  if (cart.length === 0) {
+    alert("Adicione pelo menos um produto ao seu pedido.");
+    return;
+  }
 
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
+  let message =
+    "Olá! Gostaria de fazer um pedido no Lago Verde.%0A%0A";
+
+  cart.forEach(item => {
+    message +=
+      `• ${item.quantity}x ${encodeURIComponent(item.name)}` +
+      " — preço a confirmar%0A";
+  });
+
+  message +=
+    "%0A*Total: a confirmar pelo estabelecimento.*" +
+    "%0A%0AObrigado!";
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    "_blank"
   );
-
-  countElement.textContent = totalItems;
 }
-
-// Atualiza a contagem sempre que o carrinho mudar.
-const originalUpdateCart = updateCart;
-
-updateCart = function () {
-  originalUpdateCart();
-  updateCartCount();
-};
 
 // ==========================================
 // INICIALIZAÇÃO
 // ==========================================
 
+createSearch();
 createCartButton();
 renderCategories();
 renderProducts();
 updateCart();
-  
