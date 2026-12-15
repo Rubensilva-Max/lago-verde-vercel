@@ -22,6 +22,9 @@ const categoryImages = {
 
 const drinkImages = {
   
+  "Drink de maracujá": "https://images.unsplash.com/photo-1757172087304-07ea9cf8cf98?auto=format&fit=crop&w=900&q=85",
+  "Drink de abacaxi": "https://images.unsplash.com/photo-1786366562913-a4626db446dd?auto=format&fit=crop&w=900&q=85",
+  "Drink de laranja": "https://images.unsplash.com/photo-1794039993855-08a1f8ad2124?auto=format&fit=crop&w=900&q=85",
   "Drink de maracujá": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
   "Drink de abacaxi": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
   "Drink de laranja": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
