@@ -25,7 +25,7 @@ const categoryImages = {
     "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=900&q=85",
 
   "Drinks":
-    "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
 
   "Sobremesas":
     "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
@@ -320,81 +320,8 @@ function changeQuantity(index, amount) {
   updateCart();
 }
 
-// ==========================================
-// ESTILO DOS CAMPOS DE IDENTIFICAÇÃO
-// ==========================================
-
-function addCheckoutStyles() {
-  if (document.getElementById("checkoutFieldsStyles")) return;
-
-  const style = document.createElement("style");
-  style.id = "checkoutFieldsStyles";
-
-  style.textContent = `
-    .checkout-fields {
-      display: grid;
-      gap: 12px;
-      margin: 18px 0;
-      text-align: left;
-    }
-
-    .checkout-fields label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: inherit;
-    }
-
-    .checkout-fields input {
-      display: block;
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
-      border: 1px solid rgba(201,164,91,.45);
-      border-radius: 10px;
-      background: rgba(255,255,255,.06);
-      color: inherit;
-      font: inherit;
-      font-size: 16px;
-      outline: none;
-      box-sizing: border-box;
-    }
-
-    .checkout-fields input:focus {
-      border-color: #c9a45b;
-      box-shadow: 0 0 0 3px rgba(201,164,91,.15);
-    }
-
-    .checkout-fields input::placeholder {
-      opacity: .55;
-    }
-
-    .checkout-identification-title {
-      margin: 8px 0 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .checkout-identification-note {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.5;
-      opacity: .7;
-    }
-  `;
-
-  document.head.appendChild(style);
-}
-
-// ==========================================
-// PAINEL DO CARRINHO
-// ==========================================
-
 function createCartPanel() {
   if (document.getElementById("cartOverlay")) return;
-
-  addCheckoutStyles();
 
   const overlay = document.createElement("div");
   overlay.id = "cartOverlay";
@@ -409,59 +336,17 @@ function createCartPanel() {
         </div>
         <button class="cart-close" id="closeCart" aria-label="Fechar carrinho">×</button>
       </div>
-
       <div class="cart-items" id="cartItems"></div>
-
       <div class="cart-bottom">
         <div class="cart-total">
           <span>Total</span>
           <strong id="cartTotal">A confirmar</strong>
         </div>
-
-        <p class="cart-price-note">
-          Os preços serão confirmados pelo estabelecimento.
-        </p>
-
-        <div class="checkout-fields">
-          <h3 class="checkout-identification-title">
-            Identifique seu pedido
-          </h3>
-
-          <p class="checkout-identification-note">
-            Informe seu nome e o número da mesa para a equipe localizar seu pedido.
-          </p>
-
-          <div>
-            <label for="customerName">Seu nome</label>
-            <input
-              id="customerName"
-              type="text"
-              placeholder="Digite seu nome"
-              autocomplete="name"
-              maxlength="70"
-              required
-            >
-          </div>
-
-          <div>
-            <label for="customerTable">Número da mesa</label>
-            <input
-              id="customerTable"
-              type="text"
-              placeholder="Ex.: 05"
-              maxlength="15"
-              required
-            >
-          </div>
-        </div>
-
+        <p class="cart-price-note">Os preços serão confirmados pelo estabelecimento.</p>
         <button class="checkout-button" id="checkoutButton">
           Finalizar pelo WhatsApp
         </button>
-
-        <button class="clear-cart" id="clearCart">
-          Limpar carrinho
-        </button>
+        <button class="clear-cart" id="clearCart">Limpar carrinho</button>
       </div>
     </div>
   `;
@@ -495,10 +380,6 @@ function closeCart() {
 
   document.body.classList.remove("cart-open");
 }
-
-// ==========================================
-// ATUALIZAR CARRINHO
-// ==========================================
 
 function updateCart() {
   createCartPanel();
@@ -590,4 +471,39 @@ function createCartButton() {
 
 // ==========================================
 // PEDIDO PELO WHATSAPP
-// ================================
+// ==========================================
+
+function sendOrder() {
+  if (cart.length === 0) {
+    alert("Adicione pelo menos um produto ao seu pedido.");
+    return;
+  }
+
+  let message =
+    "Olá! Gostaria de fazer um pedido no Lago Verde.\n\n";
+
+  cart.forEach(item => {
+    message +=
+      `• ${item.quantity}x ${item.name} — preço a confirmar\n`;
+  });
+
+  message +=
+    "\n*Total: a confirmar pelo estabelecimento.*" +
+    "\n\nObrigado!";
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
+}
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+
+createSearch();
+createCartButton();
+renderCategories();
+renderProducts();
+updateCart();
+    
