@@ -2,7 +2,7 @@
 const WHATSAPP_NUMBER = "5585982218119";
 
 // ==========================================
-// FOTOGRAFIAS ILUSTRATIVAS POR CATEGORIA
+// FOTOGRAFIAS POR CATEGORIA
 // ==========================================
 
 const categoryImages = {
@@ -17,7 +17,24 @@ const categoryImages = {
 };
 
 // ==========================================
-// CARDÁPIO ORIGINAL — 48 PRODUTOS
+// FOTOS INDIVIDUAIS DOS DRINKS
+// ==========================================
+
+const drinkImages = {
+  "Drink de morango": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
+  "Drink de maracujá": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+  "Drink de limão": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
+  "Drink de tangerina": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+  "Drink de laranja": "https://images.unsplash.com/photo-1536935338788846bb9981813?auto=format&fit=crop&w=900&q=85",
+  "Drink de kiwi": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
+  "Drink de abacaxi": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+  "Drink de uva": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
+  "Caipirinha": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
+  "Caipirosca": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85"
+};
+
+// ==========================================
+// CARDÁPIO — 48 PRODUTOS
 // ==========================================
 
 const products = [
@@ -134,7 +151,7 @@ if (menuToggle && navigation) {
 }
 
 // ==========================================
-// BUSCA
+// PESQUISA
 // ==========================================
 
 function createSearch() {
@@ -188,7 +205,7 @@ function renderCategories() {
 }
 
 // ==========================================
-// PRODUTOS E FOTOGRAFIAS
+// PRODUTOS E FOTOS
 // ==========================================
 
 function renderProducts() {
@@ -229,7 +246,12 @@ function renderProducts() {
     placeholder.className = "product-image";
 
     const image = document.createElement("img");
-    image.src = categoryImages[product.category] || "";
+
+    image.src =
+      drinkImages[product.name] ||
+      categoryImages[product.category] ||
+      "";
+
     image.alt = `${product.name} — foto ilustrativa`;
     image.loading = "lazy";
 
@@ -273,8 +295,8 @@ function renderProducts() {
 
     footer.append(price, addButton);
     content.append(footer);
-    card.append(placeholder, content);
 
+    card.append(placeholder, content);
     productsContainer.appendChild(card);
   });
 }
@@ -333,7 +355,6 @@ function createCartPanel() {
       <div class="cart-items" id="cartItems"></div>
 
       <div class="checkout-fields">
-
         <div>
           <label for="customerName">Nome do cliente</label>
           <input
@@ -355,11 +376,9 @@ function createCartPanel() {
             step="1"
           >
         </div>
-
       </div>
 
       <div class="cart-bottom">
-
         <div class="cart-total">
           <span>Total</span>
           <strong id="cartTotal">A confirmar</strong>
@@ -376,7 +395,6 @@ function createCartPanel() {
         <button class="clear-cart" id="clearCart">
           Limpar carrinho
         </button>
-
       </div>
     </div>
   `;
@@ -522,49 +540,4 @@ function sendOrder() {
   const tableInput = document.getElementById("customerTable");
 
   const customerName = nameInput.value.trim();
-  const customerTable = tableInput.value.trim();
-
-  if (!customerName) {
-    alert("Por favor, informe seu nome.");
-    nameInput.focus();
-    return;
-  }
-
-  if (!customerTable || !Number.isInteger(Number(customerTable)) || Number(customerTable) < 1) {
-    alert("Por favor, informe um número de mesa válido.");
-    tableInput.focus();
-    return;
-  }
-
-  let message =
-    "Olá! Gostaria de fazer um pedido no Lago Verde.\n\n" +
-    "*IDENTIFICAÇÃO DO CLIENTE*\n" +
-    "Nome: " + customerName + "\n" +
-    "Mesa: " + customerTable + "\n\n" +
-    "*MEU PEDIDO*\n";
-
-  cart.forEach(item => {
-    message +=
-      `• ${item.quantity}x ${item.name} — preço a confirmar\n`;
-  });
-
-  message +=
-    "\n*Total: a confirmar pelo estabelecimento.*" +
-    "\n\nObrigado!";
-
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-  window.open(whatsappURL, "_blank");
-}
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-
-createSearch();
-createCartButton();
-renderCategories();
-renderProducts();
-updateCart();
-      
+  const customerTable = tableInput.value.trim()
