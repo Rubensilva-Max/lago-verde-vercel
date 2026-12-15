@@ -2,6 +2,36 @@
 const WHATSAPP_NUMBER = "5585982218119";
 
 // ==========================================
+// FOTOGRAFIAS ILUSTRATIVAS POR CATEGORIA
+// ==========================================
+
+const categoryImages = {
+  "Pratos":
+    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
+
+  "Petiscos":
+    "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+
+  "Pratos Executivos":
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+
+  "Bebidas":
+    "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+
+  "Sucos Naturais":
+    "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=900&q=85",
+
+  "Cervejas":
+    "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=900&q=85",
+
+  "Drinks":
+    "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+
+  "Sobremesas":
+    "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
+};
+
+// ==========================================
 // CARDÁPIO ORIGINAL — LAGO VERDE
 // ==========================================
 
@@ -123,7 +153,8 @@ if (menuToggle && navigation) {
 // ==========================================
 
 function createSearch() {
-  if (!productsContainer || document.getElementById("menuSearch")) return;
+  if (!productsContainer || !categoriesContainer ||
+      document.getElementById("menuSearch")) return;
 
   const search = document.createElement("input");
   search.id = "menuSearch";
@@ -169,7 +200,7 @@ function renderCategories() {
 }
 
 // ==========================================
-// PRODUTOS
+// PRODUTOS E FOTOGRAFIAS
 // ==========================================
 
 function renderProducts() {
@@ -207,8 +238,19 @@ function renderProducts() {
     card.className = "product-card";
 
     const placeholder = document.createElement("div");
-    placeholder.className = "product-image product-placeholder";
-    placeholder.textContent = product.category;
+    placeholder.className = "product-image";
+
+    const image = document.createElement("img");
+    image.src = categoryImages[product.category] || "";
+    image.alt = `${product.name} — foto ilustrativa`;
+    image.loading = "lazy";
+
+    image.onerror = () => {
+      placeholder.classList.add("product-placeholder");
+      placeholder.textContent = product.category;
+    };
+
+    placeholder.appendChild(image);
 
     const content = document.createElement("div");
     content.className = "product-content";
@@ -438,20 +480,19 @@ function sendOrder() {
   }
 
   let message =
-    "Olá! Gostaria de fazer um pedido no Lago Verde.%0A%0A";
+    "Olá! Gostaria de fazer um pedido no Lago Verde.\n\n";
 
   cart.forEach(item => {
     message +=
-      `• ${item.quantity}x ${encodeURIComponent(item.name)}` +
-      " — preço a confirmar%0A";
+      `• ${item.quantity}x ${item.name} — preço a confirmar\n`;
   });
 
   message +=
-    "%0A*Total: a confirmar pelo estabelecimento.*" +
-    "%0A%0AObrigado!";
+    "\n*Total: a confirmar pelo estabelecimento.*" +
+    "\n\nObrigado!";
 
   window.open(
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
     "_blank"
   );
 }
@@ -465,3 +506,4 @@ createCartButton();
 renderCategories();
 renderProducts();
 updateCart();
+    
