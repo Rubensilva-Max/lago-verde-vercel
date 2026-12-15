@@ -6,33 +6,18 @@ const WHATSAPP_NUMBER = "5585982218119";
 // ==========================================
 
 const categoryImages = {
-  "Pratos":
-    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
-
-  "Petiscos":
-    "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
-
-  "Pratos Executivos":
-    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
-
-  "Bebidas":
-    "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
-
-  "Sucos Naturais":
-    "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=900&q=85",
-
-  "Cervejas":
-    "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=900&q=85",
-
-  "Drinks":
-    "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
-
-  "Sobremesas":
-    "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
+  "Pratos": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
+  "Petiscos": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+  "Pratos Executivos": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+  "Bebidas": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+  "Sucos Naturais": "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=900&q=85",
+  "Cervejas": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=900&q=85",
+  "Drinks": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+  "Sobremesas": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85"
 };
 
 // ==========================================
-// CARDÁPIO ORIGINAL — LAGO VERDE
+// CARDÁPIO ORIGINAL — 48 PRODUTOS
 // ==========================================
 
 const products = [
@@ -153,8 +138,11 @@ if (menuToggle && navigation) {
 // ==========================================
 
 function createSearch() {
-  if (!productsContainer || !categoriesContainer ||
-      document.getElementById("menuSearch")) return;
+  if (
+    !productsContainer ||
+    !categoriesContainer ||
+    document.getElementById("menuSearch")
+  ) return;
 
   const search = document.createElement("input");
   search.id = "menuSearch";
@@ -320,6 +308,10 @@ function changeQuantity(index, amount) {
   updateCart();
 }
 
+// ==========================================
+// PAINEL DO CARRINHO
+// ==========================================
+
 function createCartPanel() {
   if (document.getElementById("cartOverlay")) return;
 
@@ -329,6 +321,7 @@ function createCartPanel() {
 
   overlay.innerHTML = `
     <div class="cart-panel">
+
       <div class="cart-header">
         <div>
           <span class="eyebrow">LAGO VERDE</span>
@@ -336,17 +329,54 @@ function createCartPanel() {
         </div>
         <button class="cart-close" id="closeCart" aria-label="Fechar carrinho">×</button>
       </div>
+
       <div class="cart-items" id="cartItems"></div>
+
+      <div class="checkout-fields">
+
+        <div>
+          <label for="customerName">Nome do cliente</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Digite seu nome"
+            autocomplete="name"
+            maxlength="80"
+          >
+        </div>
+
+        <div>
+          <label for="customerTable">Número da mesa</label>
+          <input
+            type="number"
+            id="customerTable"
+            placeholder="Ex.: 05"
+            min="1"
+            step="1"
+          >
+        </div>
+
+      </div>
+
       <div class="cart-bottom">
+
         <div class="cart-total">
           <span>Total</span>
           <strong id="cartTotal">A confirmar</strong>
         </div>
-        <p class="cart-price-note">Os preços serão confirmados pelo estabelecimento.</p>
+
+        <p class="cart-price-note">
+          Os preços serão confirmados pelo estabelecimento.
+        </p>
+
         <button class="checkout-button" id="checkoutButton">
           Finalizar pelo WhatsApp
         </button>
-        <button class="clear-cart" id="clearCart">Limpar carrinho</button>
+
+        <button class="clear-cart" id="clearCart">
+          Limpar carrinho
+        </button>
+
       </div>
     </div>
   `;
@@ -367,6 +397,10 @@ function createCartPanel() {
   });
 }
 
+// ==========================================
+// ABRIR E FECHAR CARRINHO
+// ==========================================
+
 function openCart() {
   createCartPanel();
   document.getElementById("cartOverlay").classList.add("visible");
@@ -380,6 +414,10 @@ function closeCart() {
 
   document.body.classList.remove("cart-open");
 }
+
+// ==========================================
+// ATUALIZAR CARRINHO
+// ==========================================
 
 function updateCart() {
   createCartPanel();
@@ -432,6 +470,7 @@ function updateCart() {
 
     controls.append(decrease, quantity, increase);
     row.append(info, controls);
+
     itemsContainer.appendChild(row);
   });
 
@@ -479,8 +518,30 @@ function sendOrder() {
     return;
   }
 
+  const nameInput = document.getElementById("customerName");
+  const tableInput = document.getElementById("customerTable");
+
+  const customerName = nameInput.value.trim();
+  const customerTable = tableInput.value.trim();
+
+  if (!customerName) {
+    alert("Por favor, informe seu nome.");
+    nameInput.focus();
+    return;
+  }
+
+  if (!customerTable || !Number.isInteger(Number(customerTable)) || Number(customerTable) < 1) {
+    alert("Por favor, informe um número de mesa válido.");
+    tableInput.focus();
+    return;
+  }
+
   let message =
-    "Olá! Gostaria de fazer um pedido no Lago Verde.\n\n";
+    "Olá! Gostaria de fazer um pedido no Lago Verde.\n\n" +
+    "*IDENTIFICAÇÃO DO CLIENTE*\n" +
+    "Nome: " + customerName + "\n" +
+    "Mesa: " + customerTable + "\n\n" +
+    "*MEU PEDIDO*\n";
 
   cart.forEach(item => {
     message +=
@@ -491,10 +552,10 @@ function sendOrder() {
     "\n*Total: a confirmar pelo estabelecimento.*" +
     "\n\nObrigado!";
 
-  window.open(
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
-    "_blank"
-  );
+  const whatsappURL =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
 }
 
 // ==========================================
@@ -506,4 +567,4 @@ createCartButton();
 renderCategories();
 renderProducts();
 updateCart();
-    
+      
