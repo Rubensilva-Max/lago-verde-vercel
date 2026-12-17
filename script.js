@@ -21,20 +21,13 @@ const categoryImages = {
 // ==========================================
 
 const drinkImages = {
-  
-  "Drink de maracujá": "https://images.unsplash.com/photo-1757172087304-07ea9cf8cf98?auto=format&fit=crop&w=900&q=85",
-  "Drink de abacaxi": "https://images.unsplash.com/photo-1786366562913-a4626db446dd?auto=format&fit=crop&w=900&q=85",
-  "Drink de laranja": "https://images.unsplash.com/photo-1794039993855-08a1f8ad2124?auto=format&fit=crop&w=900&q=85",
-  "Drink de maracujá": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
-  "Drink de abacaxi": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
-  "Drink de laranja": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
   "Drink de morango": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
-  "Drink de maracujá": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+  "Drink de maracujá": "assets/drink-maracuja.jpg",
   "Drink de limão": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
   "Drink de tangerina": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
-  "Drink de laranja": "https://images.unsplash.com/photo-1536935338788846bb9981813?auto=format&fit=crop&w=900&q=85",
+  "Drink de laranja": "assets/drink-laranja.jpg",
   "Drink de kiwi": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85",
-  "Drink de abacaxi": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+  "Drink de abacaxi": "https://images.unsplash.com/photo-1786366562913-a4626db446dd?auto=format&fit=crop&w=900&q=85",
   "Drink de uva": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=85",
   "Caipirinha": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85",
   "Caipirosca": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85"
@@ -253,26 +246,25 @@ function renderProducts() {
     placeholder.className = "product-image";
 
     const image = document.createElement("img");
-
-    const drinkPhoto = {
-  "Drink de maracujá": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=900",
-  "Drink de abacaxi": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=900",
-  "Drink de laranja": "https://images.unsplash.com/photo-1536935338788846bb9981813?w=900"
-};
-
-image.src =
-  drinkPhoto[product.name] ||
-  drinkImages[product.name] ||
-  categoryImages[product.category] ||
-  "";
-
     image.alt = `${product.name} — foto ilustrativa`;
     image.loading = "lazy";
 
     image.onerror = () => {
+      image.style.display = "none";
       placeholder.classList.add("product-placeholder");
-      placeholder.textContent = product.category;
+
+      if (!placeholder.querySelector(".image-fallback")) {
+        const fallback = document.createElement("span");
+        fallback.className = "image-fallback";
+        fallback.textContent = product.category;
+        placeholder.appendChild(fallback);
+      }
     };
+
+    image.src =
+      drinkImages[product.name] ||
+      categoryImages[product.category] ||
+      "";
 
     placeholder.appendChild(image);
 
@@ -305,6 +297,7 @@ image.src =
     const addButton = document.createElement("button");
     addButton.className = "add-product";
     addButton.textContent = "Adicionar";
+
     addButton.addEventListener("click", () => addToCart(product));
 
     footer.append(price, addButton);
@@ -435,6 +428,7 @@ function createCartPanel() {
 
 function openCart() {
   createCartPanel();
+
   document.getElementById("cartOverlay").classList.add("visible");
   document.body.classList.add("cart-open");
 }
@@ -442,7 +436,9 @@ function openCart() {
 function closeCart() {
   const overlay = document.getElementById("cartOverlay");
 
-  if (overlay) overlay.classList.remove("visible");
+  if (overlay) {
+    overlay.classList.remove("visible");
+  }
 
   document.body.classList.remove("cart-open");
 }
@@ -551,54 +547,4 @@ function sendOrder() {
   }
 
   const nameInput = document.getElementById("customerName");
-  const tableInput = document.getElementById("customerTable");
-
-  const customerName = nameInput.value.trim();
-  const customerTable = tableInput.value.trim()
-  
-  if (!customerName) {
-    alert("Digite seu nome para continuar.");
-    nameInput.focus();
-    return;
-  }
-
-  if (!customerTable || Number(customerTable) < 1) {
-    alert("Digite um número de mesa válido.");
-    tableInput.focus();
-    return;
-  }
-
-  const orderItems = cart.map(item =>
-    `${item.quantity}x ${item.name}`
-  ).join("\n");
-
-  const message =
-    `Olá! Gostaria de fazer um pedido no Lago Verde.\n\n` +
-    `Cliente: ${customerName}\n` +
-    `Mesa: ${customerTable}\n\n` +
-    `PEDIDO:\n${orderItems}\n\n` +
-    `Aguardo a confirmação dos valores.`;
-
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-  window.open(whatsappURL, "_blank");
-}
-
-// ==========================================
-// INICIALIZAÇÃO DO CARDÁPIO
-// ==========================================
-
-function initializeMenu() {
-  createSearch();
-  createCartButton();
-  renderCategories();
-  renderProducts();
-  updateCart();
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeMenu);
-} else {
-  initializeMenu();
-}
+  const tableInput = document.g
