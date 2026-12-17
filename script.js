@@ -547,4 +547,56 @@ function sendOrder() {
   }
 
   const nameInput = document.getElementById("customerName");
-  const tableInput = document.g
+  
+const tableInput = document.getElementById("customerTable");
+
+  const customerName = nameInput.value.trim();
+  const customerTable = tableInput.value.trim();
+
+  if (!customerName) {
+    alert("Por favor, informe seu nome.");
+    nameInput.focus();
+    return;
+  }
+
+  if (!customerTable || Number(customerTable) < 1) {
+    alert("Por favor, informe o número da mesa.");
+    tableInput.focus();
+    return;
+  }
+
+  let message = `Olá! Gostaria de fazer um pedido no Lago Verde.\n\n`;
+  message += `Cliente: ${customerName}\n`;
+  message += `Mesa: ${customerTable}\n\n`;
+  message += `*MEU PEDIDO:*\n`;
+
+  cart.forEach(item => {
+    message += `${item.quantity}x ${item.name}\n`;
+  });
+
+  message += `\nTotal: A confirmar pelo estabelecimento.`;
+  message += `\n\nAguardo a confirmação. Obrigado!`;
+
+  const whatsappURL =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.location.href = whatsappURL;
+}
+
+// ==========================================
+// INICIALIZAÇÃO DO CARDÁPIO
+// ==========================================
+
+function initializeMenu() {
+  renderCategories();
+  createSearch();
+  renderProducts();
+  createCartButton();
+  updateCart();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeMenu);
+} else {
+  initializeMenu();
+}
