@@ -1,14 +1,13 @@
-
 :root {
-  --green: #082D23;
-  --green-dark: #041E18;
-  --green-light: #123D30;
+  --green: #0B402F;
+  --green-dark: #082D23;
+  --green-light: #15583F;
   --gold: #C9A45B;
   --gold-light: #E0C17C;
   --cream: #F5F0E5;
   --muted: #AAA99F;
   --white: #FFFFFF;
-  --surface: #0B382B;
+  --surface: #104B37;
   --border: rgba(201,164,91,.25);
 }
 
@@ -303,7 +302,7 @@ footer em {
   grid-template-columns: 1.15fr .85fr;
   align-items: center;
   gap: 75px;
-  background: #082D23;
+  background: var(--green);
 }
 
 .experience-image {
