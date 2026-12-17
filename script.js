@@ -254,10 +254,17 @@ function renderProducts() {
 
     const image = document.createElement("img");
 
-    image.src =
-      drinkImages[product.name] ||
-      categoryImages[product.category] ||
-      "";
+    const drinkPhoto = {
+  "Drink de maracujá": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=900",
+  "Drink de abacaxi": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=900",
+  "Drink de laranja": "https://images.unsplash.com/photo-1536935338788846bb9981813?w=900"
+};
+
+image.src =
+  drinkPhoto[product.name] ||
+  drinkImages[product.name] ||
+  categoryImages[product.category] ||
+  "";
 
     image.alt = `${product.name} — foto ilustrativa`;
     image.loading = "lazy";
